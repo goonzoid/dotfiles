@@ -30,6 +30,7 @@ sudo pacman -Syu --needed --noconfirm \
     stow \
     tmux \
     tree \
+    tree-sitter-cli \
     ctags \
     watchexec \
     wget \

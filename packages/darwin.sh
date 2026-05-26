@@ -41,6 +41,7 @@ brew install \
     stow \
     tmux \
     tree \
+    tree-sitter-cli \
     universal-ctags \
     watch \
     watchexec \

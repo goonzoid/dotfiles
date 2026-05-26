@@ -454,54 +454,45 @@ require('lazy').setup({
   },
   {
     'nvim-treesitter/nvim-treesitter',
+    lazy = false,
     build = ':TSUpdate',
     config = function()
-      require('nvim-treesitter.configs').setup {
-        ensure_installed = {
-          'bash',
-          'c',
-          'cmake',
-          'cpp',
-          'css',
-          'elm',
-          'go',
-          'haskell',
-          'html',
-          'javascript',
-          'lua',
-          'make',
-          'python',
-          'query',
-          'roc',
-          'ruby',
-          'rust',
-          'svelte',
-          'typescript',
-          'tsx',
-          'vim',
-          'vimdoc',
-          'yaml',
-          'zig',
-        },
-        highlight = { enable = true },
-        indent = { enable = true },
-        incremental_selection = {
-          enable = true,
-          keymaps = {
-            init_selection = '<leader>w',
-            node_incremental = '<leader>w',
-            node_decremental = '<leader>q',
-            scope_incremental = '<leader>W',
-          },
-        },
+      local parsers = {
+        'bash',
+        'c',
+        'cmake',
+        'cpp',
+        'css',
+        'elm',
+        'go',
+        'haskell',
+        'html',
+        'javascript',
+        'lua',
+        'make',
+        'python',
+        'query',
+        'roc',
+        'ruby',
+        'rust',
+        'svelte',
+        'typescript',
+        'tsx',
+        'vim',
+        'vimdoc',
+        'yaml',
+        'zig',
       }
+      require('nvim-treesitter').install(parsers)
+
+      vim.api.nvim_create_autocmd('FileType', {
+        pattern = parsers,
+        callback = function()
+          vim.treesitter.start()
+          vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end,
+      })
     end,
-  },
-  {
-    'nvim-treesitter/playground',
-    cmd = {
-      'TSPlaygroundToggle',
-    },
   },
   {
     'windwp/nvim-autopairs',
