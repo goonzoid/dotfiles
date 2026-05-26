@@ -33,6 +33,7 @@ brew install \
     htop \
     jq \
     ncdu \
+    neovim \
     pstree \
     ripgrep \
     rustup \

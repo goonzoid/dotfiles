@@ -23,6 +23,7 @@ sudo pacman -Syu --needed --noconfirm \
     htop \
     jq \
     ncdu \
+    neovim \
     ripgrep \
     rustup \
     shellcheck \
