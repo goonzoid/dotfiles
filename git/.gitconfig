@@ -38,7 +38,7 @@
 [url "ssh://git@bitbucket.org/"]
 	insteadOf = https://bitbucket.org/
 [diff "plist"]
-	textconv = plutil -convert xml1 -o -
+	textconv = "f(){ plutil -convert xml1 -o - \"$1\" 2>/dev/null || cat \"$1\"; }; f"
 [advice]
 	statusHints = false
 [filter "lfs"]
