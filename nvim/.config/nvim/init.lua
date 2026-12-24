@@ -578,7 +578,6 @@ require('lazy').setup({
   { 'axelf4/vim-strip-trailing-whitespace' },
   { 'machakann/vim-swap' }, -- g< & g> to swap items around
   { 'tpope/vim-abolish' },  -- cr{c,m,s} to coerce to {camel,mixed,snake} case (and more)
-  { 'tpope/vim-commentary' },
   { 'tpope/vim-endwise' },
   { 'tpope/vim-eunuch' },
   { 'tpope/vim-fugitive' },
