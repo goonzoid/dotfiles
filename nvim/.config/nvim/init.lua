@@ -351,15 +351,8 @@ require('lazy').setup({
   },
   {
     'j-hui/fidget.nvim',
-    tag = 'legacy',
     event = 'LspAttach',
-    config = function()
-      require('fidget').setup({
-        window = {
-          blend = 0,
-        },
-      })
-    end,
+    opts = { notification = { window = { winblend = 0 } } },
   },
   {
     'hrsh7th/nvim-cmp',
