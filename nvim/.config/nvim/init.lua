@@ -485,7 +485,8 @@ require('lazy').setup({
       require('nvim-treesitter').install(parsers)
 
       vim.api.nvim_create_autocmd('FileType', {
-        pattern = parsers,
+        -- parser names don't always match filetypes (e.g. bash -> sh)
+        pattern = vim.iter(parsers):map(vim.treesitter.language.get_filetypes):flatten():totable(),
         callback = function()
           vim.treesitter.start()
           vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
