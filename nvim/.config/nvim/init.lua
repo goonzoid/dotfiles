@@ -544,6 +544,18 @@ require('lazy').setup({
     },
   },
   {
+    'iamcco/markdown-preview.nvim',
+    build = 'cd app && npx --yes yarn install --frozen-lockfile',
+    ft = 'markdown',
+    init = function()
+      vim.g.mkdp_auto_close = 0 -- keep preview open when switching buffers
+      vim.g.mkdp_preview_options = { disable_sync_scroll = 1 }
+    end,
+    keys = {
+      { '<leader>M', '<cmd>MarkdownPreviewToggle<cr>', ft = 'markdown', desc = 'Toggle markdown preview' },
+    },
+  },
+  {
     'preservim/vimux',
     enabled = function() return vim.fn.getenv('TMUX') ~= vim.NIL end,
     cmd = {
