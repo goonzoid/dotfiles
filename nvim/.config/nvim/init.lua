@@ -50,7 +50,7 @@ vim.api.nvim_create_autocmd({ 'WinLeave', 'InsertEnter' }, {
 vim.api.nvim_create_autocmd('BufReadPre', {
   callback = function()
     vim.api.nvim_create_autocmd('FileType', {
-      buffer = 0,
+      buf = 0,
       once = true,
       callback = function()
         local ft = vim.bo.filetype
@@ -104,7 +104,7 @@ vim.lsp.enable({
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('UserLspConfig', {}),
   callback = function(event)
-    local opts = { buffer = event.buf }
+    local opts = { buf = event.buf }
     vim.keymap.set('n', 'gd', vim.lsp.buf.definition, opts)
     vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, opts)
     vim.keymap.set('n', 'gI', vim.lsp.buf.implementation, opts)
