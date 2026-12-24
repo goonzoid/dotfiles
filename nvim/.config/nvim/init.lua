@@ -134,7 +134,7 @@ vim.keymap.set('n', '<leader>df', function() vim.diagnostic.open_float({ scope =
 
 -- lsp and diagnostic UI
 vim.o.winborder = 'rounded'
-vim.diagnostic.config({ virtual_text = true })
+vim.diagnostic.config({ virtual_text = { source = true } })
 
 -- colorscheme selection
 local colorschemes = {
