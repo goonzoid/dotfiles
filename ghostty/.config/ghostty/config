@@ -2,7 +2,7 @@ auto-update = check
 auto-update-channel = stable
 
 font-family = Berkeley Mono
-font-size = 18
+font-size = 16
 
 theme = TokyoNight Night
 
