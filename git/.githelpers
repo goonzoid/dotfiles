@@ -18,6 +18,9 @@ pretty_git_log() {
     git -c color.ui=always log --graph --abbrev-commit --pretty="tformat:${FORMAT}" "$@" |
     # Line columns up based on ^ delimiter
     column -s '^' -t |
+    # Truncate to terminal width, ignoring color codes. (less -S would do this,
+    # but it stops -F from exiting when any line is too long.)
+    COLS=$(tput cols) perl -CS -pe 's/^((?:(?:\e\[[\d;]*m)*[^\e\n]){$ENV{COLS}}).*/$1\e[m/' |
     # Page only if we need to
-    less -FXRS
+    less -FXR
 }
