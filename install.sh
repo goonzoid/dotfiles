@@ -37,6 +37,18 @@ STOW_PACKAGES=(
 cd "$DOTFILES_DIR"
 stow -v --restow "${STOW_PACKAGES[@]}"
 
+# link llm skills into each agent's skills directory
+# create the directories first so stow links each skill, not the whole directory
+SKILLS_DIRS=(
+    "$HOME/.claude/skills"
+    "$HOME/.config/agents/skills"
+    "$HOME/.codex/skills"
+)
+for dir in "${SKILLS_DIRS[@]}"; do
+    mkdir -p "$dir"
+    stow -v --restow --ignore='\.DS_Store' --target="$dir" skills
+done
+
 # macOS: fix C-w in text fields
 # this must be a real file, not a symlink, for apps to pick it up
 if [ "$os" = "Darwin" ]; then
